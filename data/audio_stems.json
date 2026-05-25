@@ -1,0 +1,35 @@
+{
+  "buses": ["Musica", "Chuva", "Ambiencia", "UI", "TexturaDeVoz"],
+  "stems": {
+    "soft_rain_piano": {
+      "mood": "melancólico, mas protetor",
+      "layers": ["felt_piano", "soft_strings", "roof_rain"],
+      "dynamic_rule": "Aumentar roof_rain conforme GameState.rain_level."
+    },
+    "rural_strings_clouds": {
+      "mood": "seco, amplo, infantil",
+      "layers": ["light_guitar_harmonics", "distant_strings", "wind"],
+      "dynamic_rule": "Adicionar percussão de mão quando warmth passar de 55."
+    },
+    "hollow_pan_lullaby": {
+      "mood": "fome íntima e cuidado",
+      "layers": ["muted_piano", "bowed_metal", "soft_breath"],
+      "dynamic_rule": "Deixar bowed_metal pulsar quando hunger passar de 65."
+    },
+    "train_station_strings": {
+      "mood": "partida, trabalho e neblina",
+      "layers": ["low_strings", "distant_train", "paper_rustle"],
+      "dynamic_rule": "Reduzir a distância do trem quando clarity subir."
+    },
+    "river_oxum_ambient": {
+      "mood": "água dourada, ancestralidade, proteção",
+      "layers": ["slow_water", "soft_bells", "warm_strings"],
+      "dynamic_rule": "Abrir os sinos quando tone virar river."
+    },
+    "hopeful_piano_final": {
+      "mood": "herança terna",
+      "layers": ["piano", "quiet_strings", "window_rain"],
+      "dynamic_rule": "Fundir window_rain na música após daughter_inheritance."
+    }
+  }
+}

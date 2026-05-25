@@ -1,0 +1,44 @@
+{
+  "rain_warmth": {
+    "backdrop": ["#D7C8A8", "#9BB2A1", "#6F8587"],
+    "ground": "#8A6E51",
+    "shadow": "#334047",
+    "memory": "#F0C96A",
+    "ui": "#FFF2D6"
+  },
+  "dry_clouds": {
+    "backdrop": ["#E7D1A3", "#CDA773", "#8EA6A4"],
+    "ground": "#A67144",
+    "shadow": "#665145",
+    "memory": "#F2D16B",
+    "ui": "#FFF4DE"
+  },
+  "kitchen_dream": {
+    "backdrop": ["#55433E", "#7C6255", "#C9A56D"],
+    "ground": "#684D43",
+    "shadow": "#241A1C",
+    "memory": "#F6C85F",
+    "ui": "#F8E5C5"
+  },
+  "station_mist": {
+    "backdrop": ["#BBB1A4", "#8F8D86", "#5F6870"],
+    "ground": "#766B5B",
+    "shadow": "#383B42",
+    "memory": "#D9B45D",
+    "ui": "#EFE5D2"
+  },
+  "river_gold": {
+    "backdrop": ["#6FA9A2", "#B7B56D", "#EAC461"],
+    "ground": "#587A65",
+    "shadow": "#274248",
+    "memory": "#FFD76E",
+    "ui": "#FFF0C2"
+  },
+  "hopeful_rain": {
+    "backdrop": ["#DCC8B1", "#A9B9B2", "#8D82A6"],
+    "ground": "#8C7864",
+    "shadow": "#4E4B58",
+    "memory": "#F1CA75",
+    "ui": "#FFF1D8"
+  }
+}

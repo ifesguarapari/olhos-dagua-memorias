@@ -1,0 +1,59 @@
+{
+  "start_chapter": "chapter_01",
+  "chapters": [
+    {
+      "id": "chapter_01",
+      "title": "Chuva na Casa Frágil",
+      "map_file": "chapter_01_fragile_house.json",
+      "palette": "rain_warmth",
+      "transition": "rain_to_tears",
+      "music_key": "soft_rain_piano",
+      "narration": "A casa se lembra antes de Conceição. A chuva toca o telhado como uma pergunta."
+    },
+    {
+      "id": "chapter_02",
+      "title": "Bichos de Nuvem Sobre a Estrada de Terra",
+      "map_file": "chapter_02_dirt_road_clouds.json",
+      "palette": "dry_clouds",
+      "transition": "tears_to_clouds",
+      "music_key": "rural_strings_clouds",
+      "narration": "A estrada está seca, mas o céu continua inventando bichos para crianças com fome."
+    },
+    {
+      "id": "chapter_03",
+      "title": "A Panela Vazia Canta",
+      "map_file": "chapter_03_empty_pan_dream.json",
+      "palette": "kitchen_dream",
+      "transition": "pan_to_rainwater",
+      "music_key": "hollow_pan_lullaby",
+      "narration": "Na memória, a panela não está vazia. Ela guarda um som, uma vergonha e uma ternura."
+    },
+    {
+      "id": "chapter_04",
+      "title": "Estação das Partidas",
+      "map_file": "chapter_04_abandoned_station.json",
+      "palette": "station_mist",
+      "transition": "steam_to_clouds",
+      "music_key": "train_station_strings",
+      "narration": "A estação espera por quem partiu antes de saber o que partir significava."
+    },
+    {
+      "id": "chapter_05",
+      "title": "Rio de Lágrimas Douradas",
+      "map_file": "chapter_05_spiritual_river.json",
+      "palette": "river_gold",
+      "transition": "river_to_reflection",
+      "music_key": "river_oxum_ambient",
+      "narration": "Um rio aceso de ouro carrega nomes que nunca foram escritos."
+    },
+    {
+      "id": "chapter_06",
+      "title": "Filha na Janela",
+      "map_file": "chapter_06_daughter_window.json",
+      "palette": "hopeful_rain",
+      "transition": "tears_to_rain",
+      "music_key": "hopeful_piano_final",
+      "narration": "Uma filha pergunta quanto custa lembrar. Conceição escolhe o que a ternura pode herdar."
+    }
+  ]
+}

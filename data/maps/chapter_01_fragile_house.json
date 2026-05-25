@@ -1,0 +1,151 @@
+{
+  "id": "chapter_01_fragile_house",
+  "chapter_id": "chapter_01",
+  "title": "Chuva na Casa Frágil",
+  "tile_size": [96, 48],
+  "origin": [0, 96],
+  "ambient": {
+	"rain": 0.62,
+	"palette": "rain_warmth",
+	"music": "soft_rain_piano",
+	"ambience": ["rain_roof", "wood_creak", "distant_insects"]
+  },
+  "legend": {
+	".": {"name": "vazio", "color": "#00000000"},
+	"D": {"name": "barro molhado", "color": "#8A6548"},
+	"W": {"name": "madeira gasta", "color": "#9B7658"},
+	"K": {"name": "chão da cozinha", "color": "#735747"},
+	"F": {"name": "parede frágil", "color": "#6C584A"},
+	"G": {"name": "capim molhado", "color": "#65785A"},
+	"R": {"name": "poça de chuva", "color": "#6C91A0"},
+	"S": {"name": "canto sombreado", "color": "#524247"}
+  },
+  "layers": [
+	{
+	  "name": "ground",
+	  "rows": [
+		"...GGGGGGGGG...",
+		"..GDDDDDDDDDG..",
+		".GDDDDDDDDDDDG.",
+		"GDDDWWWWWWWDDDG",
+		"GDDWWKKKKKWWDDG",
+		"GDDWWKKKKKWWDDG",
+		"GDDWWKKKKKWWDDG",
+		"GDDWWKKKKKWWDDG",
+		"GDDDWWWWWWWDDDG",
+		"GGDDDDRRDDDDDGG",
+		".GGDDDDDDDDDGG.",
+		"..GGDDDDDDDGG..",
+		"...GGGGGGGGG...",
+        "....GGGGGGG...."
+	  ]
+	},
+	{
+	  "name": "symbolic",
+	  "rows": [
+		"...............",
+		"......R........",
+		"....F.....F....",
+		"....S.....S....",
+		"....S..........",
+		"....F.....F....",
+		"...............",
+		".......R.......",
+		"...............",
+		"......RR.......",
+		"...............",
+		"...............",
+		"...............",
+        "..............."
+	  ]
+	}
+  ],
+  "spawn": {"x": 7, "y": 11},
+  "objects": [
+	{
+	  "type": "npc",
+	  "id": "mother",
+	  "character_id": "mother",
+	  "dialogue_id": "mother_kitchen_01",
+	  "x": 7,
+	  "y": 5,
+	  "label": "Mãe"
+	},
+	{
+	  "type": "npc",
+	  "id": "sister_bia",
+	  "character_id": "sister_bia",
+	  "dialogue_id": "cloth_doll_01",
+	  "x": 5,
+	  "y": 8,
+	  "label": "Bia"
+	},
+	{
+	  "type": "npc",
+	  "id": "neighbor",
+	  "character_id": "neighbor_dona_rita",
+	  "dialogue_id": "neighbor_door_01",
+	  "x": 11,
+	  "y": 3,
+	  "label": "Dona Rita"
+	},
+	{
+	  "type": "interactable",
+	  "id": "empty_pan",
+	  "label": "Panela Vazia",
+	  "visual": "pan",
+	  "dialogue_id": "empty_pan_01",
+	  "x": 8,
+	  "y": 5,
+	  "effects": {
+		"quest_step": {"quest_id": "mother_eyes", "step": 2}
+	  }
+	},
+	{
+	  "type": "interactable",
+	  "id": "leaking_roof",
+	  "label": "Goteira",
+	  "visual": "water",
+	  "dialogue_id": "leaking_roof_01",
+	  "x": 6,
+	  "y": 4,
+	  "effects": {
+		"rain_delta": 0.08
+	  }
+	},
+	{
+	  "type": "interactable",
+	  "id": "river_puddle",
+	  "label": "Poça Larga",
+	  "visual": "water",
+	  "dialogue_id": "river_transition_01",
+	  "x": 7,
+	  "y": 9
+	},
+	{
+	  "type": "fragment",
+	  "id": "kitchen_warmth",
+	  "title": "Calor Perto do Fogão",
+	  "x": 6,
+	  "y": 7,
+	  "dialogue_id": "intro_arrival",
+	  "effects": {
+		"memory": "kitchen_warmth",
+		"emotion": {"warmth": 2, "clarity": 1}
+	  }
+	},
+	{
+	  "type": "fragment",
+	  "id": "rain_bowl_memory",
+	  "title": "Bacia de Chuva",
+	  "x": 10,
+	  "y": 10,
+	  "effects": {
+		"memory": "rain_bowl_memory",
+		"rain_delta": 0.1,
+		"emotion": {"clarity": 1},
+		"chapter": "chapter_02"
+	  }
+	}
+  ]
+}

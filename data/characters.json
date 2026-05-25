@@ -1,0 +1,58 @@
+{
+  "protagonist": {
+	"id": "protagonist",
+	"name": "Conceição",
+	"role": "Jovem mulher negra retornando pelas memórias da infância",
+	"palette": ["#3B241E", "#6F3F2B", "#E7B46A", "#476A67"],
+	"emotional_anchor": "searching"
+  },
+  "mother": {
+	"id": "mother",
+	"name": "Mãe",
+	"role": "Figura materna cujos olhos são a memória ausente",
+	"palette": ["#2B1917", "#7B4A33", "#D6A057", "#6E3E55"],
+	"emotional_anchor": "protective tenderness"
+  },
+  "sister_ana": {
+	"id": "sister_ana",
+	"name": "Ana",
+	"role": "Irmã mais nova que transforma nuvens em bichos",
+	"palette": ["#2B1917", "#8B5137", "#F1C47A", "#8E7150"],
+	"emotional_anchor": "imagination"
+  },
+  "sister_bia": {
+	"id": "sister_bia",
+	"name": "Bia",
+	"role": "Irmã que guarda brinquedos improvisados e piadas antigas",
+	"palette": ["#2B1917", "#7E4B35", "#E3A85C", "#5E776B"],
+	"emotional_anchor": "play"
+  },
+  "neighbor_dona_rita": {
+	"id": "neighbor_dona_rita",
+	"name": "Dona Rita",
+	"role": "Vizinha que sabe como a pobreza atravessa as portas",
+	"palette": ["#31201B", "#805138", "#C68C56", "#7B6C4B"],
+	"emotional_anchor": "community"
+  },
+  "river_entity": {
+	"id": "river_entity",
+	"name": "Mulher do Rio",
+	"role": "Presença espiritual simbólica inspirada nas águas, no ouro e no cuidado de Oxum",
+	"palette": ["#312017", "#9D683E", "#F4CC67", "#6AA6A4"],
+	"emotional_anchor": "ancestry"
+  },
+  "older_nara": {
+	"id": "older_nara",
+	"name": "Conceição Mais Velha",
+	"role": "A protagonista como testemunha de si mesma criança",
+	"palette": ["#241A17", "#70432F", "#D4A15F", "#4D5D75"],
+	"emotional_anchor": "witness"
+  },
+  "daughter_iara": {
+	"id": "daughter_iara",
+	"name": "Iara",
+	"role": "Filha de Conceição nas cenas finais do presente",
+	"palette": ["#2B1917", "#8A5338", "#EFB56A", "#8A5FA5"],
+	"emotional_anchor": "inheritance"
+  }
+}

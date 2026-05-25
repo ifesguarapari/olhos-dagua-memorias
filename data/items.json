@@ -1,0 +1,50 @@
+{
+  "iron_spoon": {
+    "name": "Colher de Ferro",
+    "type": "household",
+    "description": "Pesada na mão, polida pelo trabalho, mais alta que a refeição que espera.",
+    "emotional_tags": ["hunger", "motherhood"]
+  },
+  "charcoal_pencil": {
+    "name": "Lápis de Carvão",
+    "type": "tool",
+    "description": "Um graveto queimado capaz de transformar uma nuvem em bicho antes que a chuva desmanche tudo.",
+    "emotional_tags": ["imagination", "childhood"]
+  },
+  "cloth_doll": {
+    "name": "Boneca de Pano",
+    "type": "toy",
+    "description": "Um brinquedo costurado com retalhos e uma ternura teimosa.",
+    "emotional_tags": ["play", "poverty", "care"]
+  },
+  "dry_corn": {
+    "name": "Milho Seco",
+    "type": "food_memory",
+    "description": "Alguns grãos guardados como promessa que ninguém pode desperdiçar.",
+    "emotional_tags": ["survival", "hunger"]
+  },
+  "yellow_ribbon": {
+    "name": "Fita Amarela",
+    "type": "spiritual",
+    "description": "Uma pequena fita da cor do rio, quente como uma bênção.",
+    "emotional_tags": ["river", "ancestry", "Oxum"]
+  },
+  "river_stone": {
+    "name": "Pedra do Rio",
+    "type": "spiritual",
+    "description": "Alisada pela água e pelo tempo, carregando um silêncio que parece proteção.",
+    "emotional_tags": ["memory", "spirituality"]
+  },
+  "ticket_stub": {
+    "name": "Pedaço de Bilhete",
+    "type": "document",
+    "description": "Uma borda rasgada de uma partida que nunca se tornou simples.",
+    "emotional_tags": ["migration", "work", "racism"]
+  },
+  "blue_thread": {
+    "name": "Linha Azul",
+    "type": "keepsake",
+    "description": "Uma linha de um vestido antigo, da cor que Conceição quase consegue lembrar.",
+    "emotional_tags": ["mother", "eyes", "identity"]
+  }
+}

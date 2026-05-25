@@ -1,0 +1,88 @@
+{
+  "id": "chapter_02_dirt_road_clouds",
+  "chapter_id": "chapter_02",
+  "title": "Bichos de Nuvem Sobre a Estrada de Terra",
+  "tile_size": [96, 48],
+  "origin": [0, 126],
+  "ambient": {
+    "rain": 0.12,
+    "palette": "dry_clouds",
+    "music": "rural_strings_clouds",
+    "ambience": ["dry_wind", "distant_children", "goat_bell"]
+  },
+  "legend": {
+    ".": {"name": "vazio", "color": "#00000000"},
+    "D": {"name": "estrada de terra", "color": "#A67144"},
+    "G": {"name": "capim seco", "color": "#B08955"},
+    "C": {"name": "sombra de nuvem", "color": "#8EA6A4"},
+    "V": {"name": "beira da vila", "color": "#7E684F"},
+    "S": {"name": "pedra", "color": "#6F665D"}
+  },
+  "layers": [
+    {
+      "name": "ground",
+      "rows": [
+        "..GGGGGGG..",
+        ".GGGDDGGGG.",
+        "GGGDDDDGGGG",
+        "GGDDDDDDGGG",
+        "GDDDDDDDDGG",
+        "GGGDDDDDVGG",
+        ".GGGDDDVVG.",
+        "..GGGGGVG..",
+        "...GGGGG..."
+      ]
+    },
+    {
+      "name": "symbolic",
+      "rows": [
+        "....C......",
+        "..C........",
+        "........C..",
+        ".....S.....",
+        "...........",
+        ".......C...",
+        "...........",
+        "...C.......",
+        "..........."
+      ]
+    }
+  ],
+  "spawn": {"x": 4, "y": 6},
+  "objects": [
+    {
+      "type": "npc",
+      "id": "sister_ana",
+      "character_id": "sister_ana",
+      "dialogue_id": "sister_clouds_01",
+      "x": 5,
+      "y": 4,
+      "label": "Ana"
+    },
+    {
+      "type": "interactable",
+      "id": "charcoal_branch",
+      "label": "Galho Queimado",
+      "visual": "charcoal",
+      "x": 3,
+      "y": 5,
+      "effects": {
+        "inventory_add": "charcoal_pencil",
+        "memory": "charcoal_cloud_sketch",
+        "emotion": {"clarity": 1, "warmth": 1}
+      }
+    },
+    {
+      "type": "fragment",
+      "id": "cloud_goat_memory",
+      "title": "Cabra de Nuvem",
+      "x": 2,
+      "y": 2,
+      "effects": {
+        "memory": "cloud_goat_memory",
+        "emotion": {"warmth": 2, "clarity": 2, "tone": "wonder"},
+        "chapter": "chapter_03"
+      }
+    }
+  ]
+}

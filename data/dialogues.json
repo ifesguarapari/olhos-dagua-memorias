@@ -1,0 +1,456 @@
+{
+  "intro_arrival": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Conceição",
+        "body": "A chuva conhece esta estrada melhor do que eu. Ela cai no mesmo barro vermelho, no mesmo telhado fino, na mesma pergunta.",
+        "next": "question"
+      },
+      "question": {
+        "speaker": "Conceição",
+        "body": "Eu lembro das mãos da minha mãe, da voz dela, do jeito como repartia quase nada até parecer suficiente. Mas os olhos dela...",
+        "choices": [
+          {
+            "text": "Deixar a chuva guiar a memória.",
+            "next": "rain",
+            "effects": {
+              "emotion": {"warmth": 2, "clarity": 1, "tone": "seeking"},
+              "rain_delta": 0.08
+            }
+          },
+          {
+            "text": "Guardar a pergunta por dentro.",
+            "next": "quiet",
+            "effects": {
+              "emotion": {"ache": 2, "tone": "guarded"}
+            }
+          }
+        ]
+      },
+      "rain": {
+        "speaker": "Conceição",
+        "body": "Cada gota toca a casa como se pedisse licença para entrar.",
+        "end": true
+      },
+      "quiet": {
+        "speaker": "Conceição",
+        "body": "Algumas perguntas ficam na garganta até aprenderem a forma de uma cantiga.",
+        "end": true
+      }
+    }
+  },
+  "mother_kitchen_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Mãe",
+        "body": "Chegue mais perto, menina. O telhado está falando alto demais esta noite.",
+        "hunger_body": "Chegue mais perto, menina. Eu escuto sua barriga respondendo ao telhado.",
+        "choices": [
+          {
+            "text": "Perguntar sobre os olhos dela.",
+            "next": "eyes",
+            "effects": {
+              "emotion": {"clarity": 1, "ache": 1, "tone": "seeking"},
+              "quest_step": {"quest_id": "mother_eyes", "step": 1}
+            }
+          },
+          {
+            "text": "Perguntar se ela comeu.",
+            "next": "eaten",
+            "effects": {
+              "emotion": {"warmth": 2, "ache": 1, "tone": "tender"},
+              "hunger_delta": -4,
+              "stamina_delta": 6
+            }
+          }
+        ]
+      },
+      "eyes": {
+        "speaker": "Mãe",
+        "body": "Meus olhos? Filha, por que correr atrás de uma cor quando um olhar pode carregar um rio inteiro?",
+        "next": "after"
+      },
+      "eaten": {
+        "speaker": "Mãe",
+        "body": "Mãe come depois dos filhos, mesmo quando depois é só uma palavra que a gente usa para manter a esperança quente.",
+        "next": "after"
+      },
+      "after": {
+        "speaker": "Conceição",
+        "body": "O rosto dela se curva sobre a panela. O quarto embaça bem onde os olhos deveriam estar.",
+        "choices": [
+          {
+            "text": "Ficar ao lado dela.",
+            "next": "stay",
+            "effects": {
+              "memory": "kitchen_warmth",
+              "emotion": {"warmth": 3, "clarity": 1, "tone": "tender"}
+            }
+          },
+          {
+            "text": "Olhar dentro da panela.",
+            "next": "pan",
+            "effects": {
+              "emotion": {"ache": 2, "tone": "hungry"},
+              "hunger_delta": 5
+            }
+          }
+        ]
+      },
+      "stay": {
+        "speaker": "Mãe",
+        "body": "Então me ajude a escutar. Às vezes a água conta o que a comida não consegue.",
+        "end": true
+      },
+      "pan": {
+        "speaker": "Conceição",
+        "body": "A panela brilha com a cor da espera.",
+        "end": true
+      }
+    }
+  },
+  "empty_pan_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Panela Vazia",
+        "body": "O fundo da panela guarda um círculo de luz. Não é sopa. Não é nada também.",
+        "hunger_body": "A panela cheira a metal e chuva. A fome deixa até o silêncio afiado.",
+        "choices": [
+          {
+            "text": "Bater nela com a colher de ferro.",
+            "next": "tap",
+            "effects": {
+              "inventory_add": "iron_spoon",
+              "memory": "empty_pan_echo",
+              "emotion": {"clarity": 1, "ache": 2, "tone": "hungry"},
+              "quest_step": {"quest_id": "mother_eyes", "step": 2}
+            }
+          },
+          {
+            "text": "Cobrir a panela com cuidado.",
+            "next": "cover",
+            "effects": {
+              "emotion": {"warmth": 2, "ache": -1, "tone": "protective"}
+            }
+          }
+        ]
+      },
+      "tap": {
+        "speaker": "Conceição",
+        "body": "O som atravessa a casa. Um pequeno trovão feito de fome.",
+        "end": true
+      },
+      "cover": {
+        "speaker": "Conceição",
+        "body": "Quando criança, eu achava que cobrir a panela impedia a falta de pegar friagem.",
+        "end": true
+      }
+    }
+  },
+  "sister_clouds_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Ana",
+        "body": "Olha, Conceição. Aquela nuvem é uma cabra. Aquela é um cachorro de coroa. Aquela ali é uma panela cheia de arroz.",
+        "choices": [
+          {
+            "text": "Desenhar os bichos com carvão.",
+            "next": "draw",
+            "effects": {
+              "requires_item": "charcoal_pencil",
+              "memory": "cloud_goat_memory",
+              "emotion": {"warmth": 2, "clarity": 2, "tone": "wonder"},
+              "quest_step": {"quest_id": "cloud_animals", "step": 2}
+            }
+          },
+          {
+            "text": "Dizer que o céu é só tempo.",
+            "next": "weather",
+            "effects": {
+              "emotion": {"ache": 1, "tone": "guarded"}
+            }
+          }
+        ]
+      },
+      "draw": {
+        "speaker": "Ana",
+        "body": "Agora eles não conseguem fugir tão depressa. Até nuvem merece alguém que se lembre dela.",
+        "end": true
+      },
+      "weather": {
+        "speaker": "Ana",
+        "body": "Talvez. Mas o tempo ainda pode ter rosto se a gente precisar.",
+        "end": true
+      }
+    }
+  },
+  "cloth_doll_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Bia",
+        "body": "A boneca não tem nome de loja. Isso quer dizer que ela é mais nossa.",
+        "choices": [
+          {
+            "text": "Segurar a boneca com cuidado.",
+            "next": "hold",
+            "effects": {
+              "inventory_add": "cloth_doll",
+              "memory": "improvised_toy_warmth",
+              "stamina_delta": 12,
+              "emotion": {"warmth": 3, "tone": "playful"}
+            }
+          },
+          {
+            "text": "Perguntar quem costurou.",
+            "next": "stitched",
+            "effects": {
+              "emotion": {"clarity": 1, "warmth": 1, "tone": "curious"}
+            }
+          }
+        ]
+      },
+      "hold": {
+        "speaker": "Conceição",
+        "body": "O pano é fino. O cuidado, não.",
+        "end": true
+      },
+      "stitched": {
+        "speaker": "Bia",
+        "body": "Foi Mãe. Ela disse que um resto ainda pode virar alguém.",
+        "end": true
+      }
+    }
+  },
+  "neighbor_door_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Dona Rita",
+        "body": "A chuva faz todo telhado confessar. O de vocês está gotejando perto do fogão de novo.",
+        "choices": [
+          {
+            "text": "Aceitar ajuda sem pedir desculpas.",
+            "next": "help",
+            "effects": {
+              "inventory_add": "dry_corn",
+              "emotion": {"warmth": 2, "clarity": 1, "tone": "community"},
+              "hunger_delta": -6
+            }
+          },
+          {
+            "text": "Esconder a fome.",
+            "next": "hide",
+            "effects": {
+              "emotion": {"ache": 2, "tone": "ashamed"},
+              "hunger_delta": 3
+            }
+          }
+        ]
+      },
+      "help": {
+        "speaker": "Dona Rita",
+        "body": "Toma. Um punhado de milho não é caridade quando a estrada inteira é pobre junta.",
+        "end": true
+      },
+      "hide": {
+        "speaker": "Dona Rita",
+        "body": "Menina, silêncio tem som. Eu aprendi isso antes de você nascer.",
+        "end": true
+      }
+    }
+  },
+  "leaking_roof_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Goteira",
+        "body": "A água entra gota por gota. A casa não desaba. Ela aprende a se curvar.",
+        "choices": [
+          {
+            "text": "Colocar uma bacia embaixo da goteira.",
+            "next": "bowl",
+            "effects": {
+              "rain_delta": 0.18,
+              "memory": "rain_bowl_memory",
+              "emotion": {"clarity": 1, "warmth": 1, "tone": "listening"},
+              "quest_step": {"quest_id": "mother_eyes", "step": 3}
+            }
+          },
+          {
+            "text": "Deixar o chão escurecer.",
+            "next": "floor",
+            "effects": {
+              "rain_delta": 0.1,
+              "emotion": {"ache": 1, "tone": "tired"}
+            }
+          }
+        ]
+      },
+      "bowl": {
+        "speaker": "Conceição",
+        "body": "A bacia enche devagar. Por um instante, a casa tem uma lagoa pequena.",
+        "end": true
+      },
+      "floor": {
+        "speaker": "Conceição",
+        "body": "A madeira bebe o que nós não podemos.",
+        "end": true
+      }
+    }
+  },
+  "river_entity_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Mulher do Rio",
+        "body": "Não peça que a água vire espelho antes de estar pronta para olhar.",
+        "choices": [
+          {
+            "text": "Oferecer a pedra do rio.",
+            "next": "stone",
+            "effects": {
+              "requires_item": "river_stone",
+              "memory": "river_gold_reflection",
+              "emotion": {"warmth": 3, "clarity": 3, "tone": "river"},
+              "rain_delta": -0.15,
+              "quest_step": {"quest_id": "river_blessing", "step": 2}
+            }
+          },
+          {
+            "text": "Perguntar o que as mães deixam para trás.",
+            "next": "mothers",
+            "effects": {
+              "emotion": {"ache": 1, "clarity": 2, "tone": "ancestral"}
+            }
+          }
+        ]
+      },
+      "stone": {
+        "speaker": "Mulher do Rio",
+        "body": "Isso. Uma pedra lembra sendo tocada muitas vezes.",
+        "end": true
+      },
+      "mothers": {
+        "speaker": "Mulher do Rio",
+        "body": "Não só dor. Não só trabalho. Às vezes, um jeito de continuar brilhando onde ninguém abriu espaço para a luz.",
+        "end": true
+      }
+    }
+  },
+  "older_nara_station_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Conceição Mais Velha",
+        "body": "Você pensou que partir diminuiria a fome. Algumas fomes aprendem a viajar.",
+        "choices": [
+          {
+            "text": "Pegar o pedaço de bilhete.",
+            "next": "ticket",
+            "effects": {
+              "inventory_add": "ticket_stub",
+              "memory": "station_departure_echo",
+              "emotion": {"clarity": 2, "ache": 2, "tone": "witness"},
+              "quest_step": {"quest_id": "station_departures", "step": 1}
+            }
+          },
+          {
+            "text": "Sentar com ela em silêncio.",
+            "next": "silence",
+            "effects": {
+              "emotion": {"warmth": 1, "ache": -1, "tone": "witness"}
+            }
+          }
+        ]
+      },
+      "ticket": {
+        "speaker": "Conceição",
+        "body": "O papel é fino, mas carrega o peso de todo adeus.",
+        "end": true
+      },
+      "silence": {
+        "speaker": "Conceição Mais Velha",
+        "body": "Silêncio não é ausência quando alguém fica ao seu lado.",
+        "end": true
+      }
+    }
+  },
+  "daughter_window_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Iara",
+        "body": "Mãe, de que cor eram os olhos da sua mãe?",
+        "choices": [
+          {
+            "text": "Responder com uma cor.",
+            "next": "color",
+            "effects": {
+              "emotion": {"clarity": 1, "tone": "resolved"},
+              "memory": "daughter_inheritance"
+            }
+          },
+          {
+            "text": "Responder com o que eles carregavam.",
+            "next": "carried",
+            "effects": {
+              "emotion": {"warmth": 4, "clarity": 3, "ache": -2, "tone": "resolved"},
+              "memory": "daughter_inheritance"
+            }
+          }
+        ]
+      },
+      "color": {
+        "speaker": "Conceição",
+        "body": "Talvez castanhos. Talvez escuros de chuva. Talvez a memória ainda precise de uma luz mais mansa.",
+        "end": true
+      },
+      "carried": {
+        "speaker": "Conceição",
+        "body": "Eles carregavam a fome sem deixar que ela virasse tudo o que somos. Carregavam chuva até ela aprender a abençoar.",
+        "end": true
+      }
+    }
+  },
+  "river_transition_01": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "speaker": "Conceição",
+        "body": "A poça no terreiro se estica para além do terreiro. Um rio está chamando por dentro da chuva.",
+        "choices": [
+          {
+            "text": "Entrar na água.",
+            "next": "step",
+            "effects": {
+              "chapter": "chapter_05",
+              "emotion": {"clarity": 2, "tone": "river"}
+            }
+          },
+          {
+            "text": "Voltar para a casa.",
+            "next": "return",
+            "effects": {
+              "emotion": {"warmth": 1, "tone": "seeking"}
+            }
+          }
+        ]
+      },
+      "step": {
+        "speaker": "Conceição",
+        "body": "A água se fecha ao redor dos meus tornozelos. A chuva vira caminho.",
+        "end": true
+      },
+      "return": {
+        "speaker": "Conceição",
+        "body": "Ainda não. Algumas portas são feitas de água e paciência.",
+        "end": true
+      }
+    }
+  }
+}

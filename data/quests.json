@@ -1,0 +1,75 @@
+{
+  "mother_eyes": {
+    "title": "Lembrar os Olhos Dela",
+    "chapter": "chapter_01",
+    "summary": "Conceição procura a cor dos olhos da mãe através de objetos, vozes, chuva e fome.",
+    "steps": [
+      "Entre na casa frágil.",
+      "Fale com Mãe na cozinha.",
+      "Escute a panela vazia.",
+      "Colete três fragmentos de memória.",
+      "Siga a chuva em direção ao rio."
+    ],
+    "completion_memory": "mother_eyes_first_reflection"
+  },
+  "empty_pan_supper": {
+    "title": "Uma Refeição Feita de Cuidado",
+    "chapter": "chapter_03",
+    "summary": "Junte vestígios humildes de uma janta e descubra o que a panela guardava além de comida.",
+    "steps": [
+      "Encontre a colher de ferro.",
+      "Coloque milho seco na panela.",
+      "Escolha se vai nomear a fome em voz alta.",
+      "Aceite a proteção silenciosa de Mãe."
+    ],
+    "completion_memory": "empty_pan_lullaby"
+  },
+  "cloud_animals": {
+    "title": "Bichos nas Nuvens",
+    "chapter": "chapter_02",
+    "summary": "Use a imaginação para atravessar uma estrada seca sem perder o encanto da infância.",
+    "steps": [
+      "Encontre o lápis de carvão.",
+      "Fale com Ana perto da estrada.",
+      "Desenhe três bichos de nuvem.",
+      "Deixe a última nuvem virar chuva."
+    ],
+    "completion_memory": "cloud_goat_memory"
+  },
+  "river_blessing": {
+    "title": "Devolver a Pedra",
+    "chapter": "chapter_05",
+    "summary": "Leve uma pedra do rio até a água dourada e escute o cuidado ancestral.",
+    "steps": [
+      "Encontre a fita amarela.",
+      "Coloque a pedra do rio na beira da água.",
+      "Fale com delicadeza com a Conceição criança.",
+      "Deixe o rio mostrar um reflexo."
+    ],
+    "completion_memory": "river_gold_reflection"
+  },
+  "station_departures": {
+    "title": "O Que a Partida Guarda",
+    "chapter": "chapter_04",
+    "summary": "Recupere o que a estação abandonada lembra sobre trabalho, racismo e partida.",
+    "steps": [
+      "Encontre o pedaço de bilhete.",
+      "Leia as marcas no banco.",
+      "Fale com a Conceição Mais Velha.",
+      "Escolha o que volta para casa com você."
+    ],
+    "completion_memory": "station_departure_echo"
+  },
+  "daughter_question": {
+    "title": "Responder à Filha",
+    "chapter": "chapter_06",
+    "summary": "Conceição decide como passar a memória adiante sem esconder sua dor.",
+    "steps": [
+      "Abra a caixa antiga.",
+      "Sente-se com Iara perto da janela.",
+      "Descreva os olhos de Mãe pelo que eles carregavam.",
+      "Deixe a chuva terminar a frase."
+    ],
+    "completion_memory": "daughter_inheritance"
+  }
+}

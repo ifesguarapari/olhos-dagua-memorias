@@ -1,0 +1,86 @@
+{
+  "id": "chapter_04_abandoned_station",
+  "chapter_id": "chapter_04",
+  "title": "Estação das Partidas",
+  "tile_size": [96, 48],
+  "origin": [0, 122],
+  "ambient": {
+    "rain": 0.28,
+    "palette": "station_mist",
+    "music": "train_station_strings",
+    "ambience": ["distant_train", "wind_through_wood", "paper_rustle"]
+  },
+  "legend": {
+    ".": {"name": "vazio", "color": "#00000000"},
+    "D": {"name": "poeira", "color": "#766B5B"},
+    "P": {"name": "tábuas da plataforma", "color": "#8A7C6A"},
+    "T": {"name": "trilho", "color": "#4D4F55"},
+    "M": {"name": "neblina", "color": "#9CA2A4"},
+    "B": {"name": "banco", "color": "#66584C"}
+  },
+  "layers": [
+    {
+      "name": "ground",
+      "rows": [
+        "..MMMMMMM..",
+        ".MDDDDDMMM.",
+        "MDDPPPPDDM",
+        "MDDPPPPDDM",
+        "MDDTTTTDDM",
+        "MDDTTTTDDM",
+        ".MDDDDDDM.",
+        "..MMMMMM.."
+      ]
+    },
+    {
+      "name": "symbolic",
+      "rows": [
+        "...........",
+        "....B......",
+        "...........",
+        ".......B...",
+        "...........",
+        "...........",
+        "...M.......",
+        "..........."
+      ]
+    }
+  ],
+  "spawn": {"x": 4, "y": 6},
+  "objects": [
+    {
+      "type": "npc",
+      "id": "older_nara",
+      "character_id": "older_nara",
+      "dialogue_id": "older_nara_station_01",
+      "x": 6,
+      "y": 3,
+      "label": "Conceição Mais Velha"
+    },
+    {
+      "type": "interactable",
+      "id": "ticket_stub",
+      "label": "Pedaço de Bilhete",
+      "visual": "paper",
+      "x": 4,
+      "y": 4,
+      "effects": {
+        "inventory_add": "ticket_stub",
+        "memory": "station_departure_echo",
+        "emotion": {"clarity": 2, "ache": 2}
+      }
+    },
+    {
+      "type": "fragment",
+      "id": "bench_marks",
+      "title": "Marcas no Banco",
+      "x": 3,
+      "y": 2,
+      "effects": {
+        "memory": "bench_marks",
+        "emotion": {"clarity": 1, "tone": "witness"},
+        "chapter": "chapter_05"
+      }
+    }
+  ]
+}

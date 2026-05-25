@@ -1,0 +1,96 @@
+{
+  "id": "chapter_05_spiritual_river",
+  "chapter_id": "chapter_05",
+  "title": "Rio de Lágrimas Douradas",
+  "tile_size": [96, 48],
+  "origin": [0, 124],
+  "ambient": {
+    "rain": 0.2,
+    "palette": "river_gold",
+    "music": "river_oxum_ambient",
+    "ambience": ["slow_water", "bracelet_chime", "night_insects"]
+  },
+  "legend": {
+    ".": {"name": "vazio", "color": "#00000000"},
+    "R": {"name": "rio dourado", "color": "#D8B650"},
+    "W": {"name": "água funda", "color": "#4C8E91"},
+    "G": {"name": "capim de beira-rio", "color": "#587A65"},
+    "S": {"name": "areia", "color": "#B59B5C"},
+    "L": {"name": "reflexo de luz", "color": "#F8D979"}
+  },
+  "layers": [
+    {
+      "name": "ground",
+      "rows": [
+        "..GGSSGG...",
+        ".GGSSSSGG..",
+        "GGSSRRSSGG.",
+        "GSSRRRRSSG.",
+        "GSSRRRRSSG.",
+        ".GSSRRSSGG.",
+        "..GGSSGG..."
+      ]
+    },
+    {
+      "name": "symbolic",
+      "rows": [
+        ".....L.....",
+        "...L...L...",
+        ".....W.....",
+        "...W...W...",
+        ".....L.....",
+        "...L...L...",
+        "..........."
+      ]
+    }
+  ],
+  "spawn": {"x": 4, "y": 5},
+  "objects": [
+    {
+      "type": "npc",
+      "id": "river_entity",
+      "character_id": "river_entity",
+      "dialogue_id": "river_entity_01",
+      "x": 5,
+      "y": 3,
+      "label": "Mulher do Rio"
+    },
+    {
+      "type": "interactable",
+      "id": "river_stone",
+      "label": "Pedra do Rio",
+      "visual": "stone",
+      "x": 3,
+      "y": 4,
+      "effects": {
+        "inventory_add": "river_stone",
+        "emotion": {"clarity": 1, "tone": "river"}
+      }
+    },
+    {
+      "type": "interactable",
+      "id": "yellow_ribbon",
+      "label": "Fita Amarela",
+      "visual": "ribbon",
+      "x": 6,
+      "y": 4,
+      "effects": {
+        "inventory_add": "yellow_ribbon",
+        "memory": "yellow_ribbon_blessing",
+        "emotion": {"warmth": 2, "tone": "river"}
+      }
+    },
+    {
+      "type": "fragment",
+      "id": "river_gold_reflection",
+      "title": "Reflexo Dourado",
+      "x": 5,
+      "y": 2,
+      "effects": {
+        "memory": "river_gold_reflection",
+        "emotion": {"warmth": 3, "clarity": 3, "ache": -2, "tone": "river"},
+        "chapter": "chapter_06"
+      }
+    }
+  ]
+}

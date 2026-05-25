@@ -1,0 +1,87 @@
+{
+  "id": "chapter_03_empty_pan_dream",
+  "chapter_id": "chapter_03",
+  "title": "A Panela Vazia Canta",
+  "tile_size": [96, 48],
+  "origin": [0, 124],
+  "ambient": {
+    "rain": 0.44,
+    "palette": "kitchen_dream",
+    "music": "hollow_pan_lullaby",
+    "ambience": ["pan_echo", "wood_creak", "soft_breath"]
+  },
+  "legend": {
+    ".": {"name": "vazio", "color": "#00000000"},
+    "K": {"name": "chão de cozinha sonhada", "color": "#684D43"},
+    "L": {"name": "luz de lamparina", "color": "#C89D63"},
+    "S": {"name": "sombra", "color": "#3A2B2D"},
+    "R": {"name": "água de chuva", "color": "#6F8E99"}
+  },
+  "layers": [
+    {
+      "name": "ground",
+      "rows": [
+        "...KKKKK...",
+        "..KKLLLKK..",
+        ".KKLLLLLKK.",
+        ".KKLLRLLKK.",
+        ".KKLLLLLKK.",
+        "..KKLLLKK..",
+        "...KKKKK..."
+      ]
+    },
+    {
+      "name": "symbolic",
+      "rows": [
+        "...........",
+        "...S...S...",
+        "...........",
+        ".....R.....",
+        "...........",
+        "...S...S...",
+        "..........."
+      ]
+    }
+  ],
+  "spawn": {"x": 5, "y": 5},
+  "objects": [
+    {
+      "type": "interactable",
+      "id": "dream_pan",
+      "label": "Panela que Canta",
+      "visual": "pan",
+      "dialogue_id": "empty_pan_01",
+      "x": 5,
+      "y": 3,
+      "effects": {
+        "quest_step": {"quest_id": "empty_pan_supper", "step": 1}
+      }
+    },
+    {
+      "type": "interactable",
+      "id": "dry_corn_memory",
+      "label": "Milho Seco",
+      "visual": "corn",
+      "x": 4,
+      "y": 4,
+      "effects": {
+        "inventory_add": "dry_corn",
+        "memory": "dry_corn_promise",
+        "hunger_delta": -5,
+        "emotion": {"warmth": 1, "ache": 1}
+      }
+    },
+    {
+      "type": "fragment",
+      "id": "empty_pan_lullaby",
+      "title": "Cantiga da Panela",
+      "x": 6,
+      "y": 2,
+      "effects": {
+        "memory": "empty_pan_lullaby",
+        "emotion": {"clarity": 2, "warmth": 2, "tone": "tender"},
+        "chapter": "chapter_04"
+      }
+    }
+  ]
+}

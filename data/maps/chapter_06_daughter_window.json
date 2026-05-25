@@ -1,0 +1,83 @@
+{
+  "id": "chapter_06_daughter_window",
+  "chapter_id": "chapter_06",
+  "title": "Filha na Janela",
+  "tile_size": [96, 48],
+  "origin": [0, 126],
+  "ambient": {
+    "rain": 0.38,
+    "palette": "hopeful_rain",
+    "music": "hopeful_piano_final",
+    "ambience": ["soft_window_rain", "room_tone", "distant_city"]
+  },
+  "legend": {
+    ".": {"name": "vazio", "color": "#00000000"},
+    "F": {"name": "chão de madeira", "color": "#8C7864"},
+    "B": {"name": "cama antiga", "color": "#7B6558"},
+    "W": {"name": "janela com chuva", "color": "#8BA7AA"},
+    "R": {"name": "tapete", "color": "#8D6D78"},
+    "L": {"name": "luminária", "color": "#E0B46A"}
+  },
+  "layers": [
+    {
+      "name": "ground",
+      "rows": [
+        "...FFFFF...",
+        "..FFFFFFF..",
+        ".FFFFFFFFF.",
+        ".FFFFFFFFF.",
+        ".FFFFFFFFF.",
+        "..FFFFFFF..",
+        "...FFFFF..."
+      ]
+    },
+    {
+      "name": "symbolic",
+      "rows": [
+        ".....W.....",
+        "...B...L...",
+        "...........",
+        "....RRR....",
+        "...........",
+        "...........",
+        "..........."
+      ]
+    }
+  ],
+  "spawn": {"x": 4, "y": 5},
+  "objects": [
+    {
+      "type": "npc",
+      "id": "daughter_iara",
+      "character_id": "daughter_iara",
+      "dialogue_id": "daughter_window_01",
+      "x": 5,
+      "y": 3,
+      "label": "Iara"
+    },
+    {
+      "type": "interactable",
+      "id": "old_box",
+      "label": "Caixa Antiga",
+      "visual": "box",
+      "x": 3,
+      "y": 3,
+      "effects": {
+        "inventory_add": "blue_thread",
+        "memory": "blue_thread_memory",
+        "emotion": {"clarity": 2, "warmth": 1}
+      }
+    },
+    {
+      "type": "fragment",
+      "id": "daughter_inheritance",
+      "title": "Herança de Chuva",
+      "x": 5,
+      "y": 2,
+      "effects": {
+        "memory": "daughter_inheritance",
+        "emotion": {"warmth": 4, "clarity": 4, "tone": "resolved"}
+      }
+    }
+  ]
+}
