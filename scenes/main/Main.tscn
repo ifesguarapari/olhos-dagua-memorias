@@ -1,6 +1,44 @@
 [gd_scene format=3 uid="uid://cmqyyic6ni0n1"]
 
 [ext_resource type="Script" uid="uid://s8xcrob63k88" path="res://scripts/core/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/ParallaxBackdrop.tscn" id="2_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RainOverlay.tscn" id="3_rain"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TouchJoystick.tscn" id="5_joystick"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InteractButton.tscn" id="6_interact"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="7_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SceneTransition.tscn" id="9_transition"]
+[ext_resource type="PackedScene" uid="uid://miboji7mrqmj" path="res://scenes/ui/MainMenu.tscn" id="10_menu"]
 
 [node name="Main" type="Node" unique_id=1156801515]
 script = ExtResource("1_main")
+
+[node name="ParallaxBackdrop" parent="." unique_id=1813375686 instance=ExtResource("2_backdrop")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1933913967]
+process_mode = 3
+
+[node name="RainOverlay" parent="UILayer" unique_id=1381624032 instance=ExtResource("3_rain")]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+
+[node name="HUD" parent="UILayer" unique_id=1856219625 instance=ExtResource("4_hud")]
+visible = false
+
+[node name="TouchJoystick" parent="UILayer" unique_id=1639570786 instance=ExtResource("5_joystick")]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+
+[node name="InteractButton" parent="UILayer" unique_id=45487518 instance=ExtResource("6_interact")]
+anchors_preset = 0
+
+[node name="DialogueBox" parent="UILayer" unique_id=620941140 instance=ExtResource("7_dialogue")]
+
+[node name="PauseMenu" parent="UILayer" unique_id=639838563 instance=ExtResource("8_pause")]
+
+[node name="SceneTransition" parent="UILayer" unique_id=1123755920 instance=ExtResource("9_transition")]
+
+[node name="MainMenu" parent="UILayer" unique_id=520999162 instance=ExtResource("10_menu")]

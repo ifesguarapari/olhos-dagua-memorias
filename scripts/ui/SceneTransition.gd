@@ -1,8 +1,8 @@
 extends Control
 
-var label: Label
-var panel: ColorRect
 var active_tween: Tween
+
+@onready var label: Label = $Label
 
 
 func _ready() -> void:
@@ -12,25 +12,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	modulate.a = 0.0
-	panel = ColorRect.new()
-	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.color = Color(0.02, 0.07, 0.12, 0.95)
-	add_child(panel)
-
-	label = Label.new()
-	label.set_anchors_preset(Control.PRESET_CENTER)
-	label.offset_left = -300
-	label.offset_right = 300
-	label.offset_top = -34
-	label.offset_bottom = 34
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 26)
-	label.add_theme_color_override("font_color", Color("#D7ECFF"))
-	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
-	label.add_theme_constant_override("shadow_offset_x", 1)
-	label.add_theme_constant_override("shadow_offset_y", 1)
-	add_child(label)
 
 
 func _fit_to_viewport() -> void:

@@ -1,6 +1,41 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/Player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/conceicao_sprite_frames.tres" id="2_conceicao"]
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_player_body"]
+radius = 14.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+position = Vector2(0, -45)
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("2_conceicao")
+animation = &"idle-front-right"
+autoplay = "idle-front-right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_player_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -52.0
+offset_top = -144.0
+offset_right = 52.0
+offset_bottom = -120.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.843137, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.04, 0.04, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "Conceição"
+horizontal_alignment = 1

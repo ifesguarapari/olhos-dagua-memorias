@@ -3,34 +3,26 @@ extends Node
 const CHAPTERS_PATH := "res://data/chapters.json"
 const PALETTES_PATH := "res://assets/palettes/emotional_palettes.json"
 const MEMORY_CHAPTER_SCENE := preload("res://scenes/world/MemoryChapter.tscn")
-const MAIN_MENU_SCENE := preload("res://scenes/ui/MainMenu.tscn")
-const HUD_SCENE := preload("res://scenes/ui/HUD.tscn")
-const DIALOGUE_BOX_SCENE := preload("res://scenes/ui/DialogueBox.tscn")
-const TOUCH_JOYSTICK_SCENE := preload("res://scenes/ui/TouchJoystick.tscn")
-const INTERACT_BUTTON_SCENE := preload("res://scenes/ui/InteractButton.tscn")
-const PAUSE_MENU_SCENE := preload("res://scenes/ui/PauseMenu.tscn")
-const RAIN_OVERLAY_SCENE := preload("res://scenes/ui/RainOverlay.tscn")
-const SCENE_TRANSITION_SCENE := preload("res://scenes/ui/SceneTransition.tscn")
-const PARALLAX_BACKDROP_SCENE := preload("res://scenes/world/ParallaxBackdrop.tscn")
 
 var chapter_catalog: Dictionary = {}
 var palettes: Dictionary = {}
 var world_root: Node2D
 var current_map
 var player
-var ui_layer: CanvasLayer
-var main_menu
-var hud
-var dialogue_box
-var touch_joystick
-var interact_button
-var pause_menu
-var rain_overlay
-var scene_transition
-var parallax_backdrop
 var game_started := false
 var memory_review_cursor := -1
 var memory_review_total := 0
+
+@onready var parallax_backdrop = $ParallaxBackdrop
+@onready var ui_layer: CanvasLayer = $UILayer
+@onready var rain_overlay = $UILayer/RainOverlay
+@onready var hud = $UILayer/HUD
+@onready var touch_joystick = $UILayer/TouchJoystick
+@onready var interact_button = $UILayer/InteractButton
+@onready var dialogue_box = $UILayer/DialogueBox
+@onready var pause_menu = $UILayer/PauseMenu
+@onready var scene_transition = $UILayer/SceneTransition
+@onready var main_menu = $UILayer/MainMenu
 
 
 func _ready() -> void:
@@ -40,7 +32,7 @@ func _ready() -> void:
 	palettes = JsonData.load_dict(PALETTES_PATH)
 	GameState.chapter_changed.connect(_on_chapter_changed)
 	GameState.game_reset.connect(_on_game_reset)
-	_create_runtime_layers()
+	_configure_runtime_layers()
 	_show_main_menu()
 
 
@@ -57,38 +49,18 @@ func _process(_delta: float) -> void:
 	interact_button.set_available(_has_nearby_interaction())
 
 
-func _create_runtime_layers() -> void:
-	parallax_backdrop = PARALLAX_BACKDROP_SCENE.instantiate()
-	add_child(parallax_backdrop)
-
-	ui_layer = CanvasLayer.new()
-	ui_layer.name = "UILayer"
+func _configure_runtime_layers() -> void:
 	ui_layer.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(ui_layer)
 
-	rain_overlay = RAIN_OVERLAY_SCENE.instantiate()
-	ui_layer.add_child(rain_overlay)
-
-	hud = HUD_SCENE.instantiate()
-	ui_layer.add_child(hud)
 	hud.visible = false
 	hud.main_menu_requested.connect(_return_to_main_menu)
 	hud.previous_memory_requested.connect(_show_previous_memory_fragment)
 
-	touch_joystick = TOUCH_JOYSTICK_SCENE.instantiate()
-	ui_layer.add_child(touch_joystick)
 	touch_joystick.visible = false
 
-	interact_button = INTERACT_BUTTON_SCENE.instantiate()
-	ui_layer.add_child(interact_button)
 	interact_button.visible = false
 	interact_button.interact_requested.connect(_on_player_interact_requested)
 
-	dialogue_box = DIALOGUE_BOX_SCENE.instantiate()
-	ui_layer.add_child(dialogue_box)
-
-	pause_menu = PAUSE_MENU_SCENE.instantiate()
-	ui_layer.add_child(pause_menu)
 	pause_menu.visible = false
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.save_requested.connect(_save_game)
@@ -96,8 +68,12 @@ func _create_runtime_layers() -> void:
 	pause_menu.reset_requested.connect(_reset_game_from_pause)
 	pause_menu.main_menu_requested.connect(_return_to_main_menu)
 
-	scene_transition = SCENE_TRANSITION_SCENE.instantiate()
-	ui_layer.add_child(scene_transition)
+	scene_transition.visible = false
+
+	main_menu.start_requested.connect(_start_game)
+	main_menu.load_requested.connect(_load_game_from_menu)
+	main_menu.save_requested.connect(_save_game)
+	main_menu.reset_requested.connect(_reset_game_from_menu)
 
 
 func _show_main_menu() -> void:
@@ -111,13 +87,9 @@ func _show_main_menu() -> void:
 	get_tree().paused = false
 
 	if main_menu != null:
-		main_menu.queue_free()
-	main_menu = MAIN_MENU_SCENE.instantiate()
-	ui_layer.add_child(main_menu)
-	main_menu.start_requested.connect(_start_game)
-	main_menu.load_requested.connect(_load_game_from_menu)
-	main_menu.save_requested.connect(_save_game)
-	main_menu.reset_requested.connect(_reset_game_from_menu)
+		main_menu.visible = true
+		main_menu.set_status("")
+		ui_layer.move_child(main_menu, ui_layer.get_child_count() - 1)
 
 
 func _start_game() -> void:
@@ -125,8 +97,7 @@ func _start_game() -> void:
 	memory_review_cursor = -1
 	memory_review_total = GameState.memory_fragments.size()
 	if main_menu != null:
-		main_menu.queue_free()
-		main_menu = null
+		main_menu.visible = false
 	_set_runtime_ui_visible(true)
 	QuestManager.start_quest("mother_eyes")
 	_load_current_chapter()
@@ -225,7 +196,7 @@ func _save_game() -> void:
 	var saved: bool = GameState.save_game()
 	if hud != null:
 		hud.flash_status("Salvo" if saved else "Falha ao salvar")
-	if main_menu != null:
+	if main_menu != null and main_menu.visible:
 		main_menu.set_status("Salvo" if saved else "Falha ao salvar")
 
 

@@ -1,6 +1,192 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_pause"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_panel"]
+bg_color = Color(0.05, 0.13, 0.22, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.435294, 0.658824, 0.862745, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_button_normal"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.74902, 0.843137, 0.94902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.207843, 0.372549, 0.541176, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_button_hover"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.847059, 0.913725, 0.984314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.207843, 0.372549, 0.541176, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_button_pressed"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.556863, 0.717647, 0.866667, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.207843, 0.372549, 0.541176, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="PauseMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.07, 0.12, 0.66)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -170.0
+offset_right = 170.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.843137, 0.92549, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(272, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_focus_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_disabled_color = Color(0.294118, 0.380392, 0.478431, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_button_pressed")
+text = "Continuar"
+
+[node name="SaveButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(272, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_focus_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_disabled_color = Color(0.294118, 0.380392, 0.478431, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_button_pressed")
+text = "Salvar"
+
+[node name="LoadButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(272, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_focus_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_disabled_color = Color(0.294118, 0.380392, 0.478431, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_button_pressed")
+text = "Carregar"
+
+[node name="ResetButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(272, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_focus_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_disabled_color = Color(0.294118, 0.380392, 0.478431, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_button_pressed")
+text = "Reiniciar Estado"
+
+[node name="MainMenuButton" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(272, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_focus_color = Color(0.0627451, 0.133333, 0.207843, 1)
+theme_override_colors/font_disabled_color = Color(0.294118, 0.380392, 0.478431, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_button_pressed")
+text = "Menu Inicial"

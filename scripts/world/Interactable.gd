@@ -10,8 +10,7 @@ var locked_dialogue_id := ""
 
 
 func _ready() -> void:
-	_ensure_collision()
-	_ensure_label()
+	_update_label()
 	queue_redraw()
 
 
@@ -23,8 +22,7 @@ func configure(data: Dictionary) -> void:
 	effects = data.get("effects", {})
 	required_item = str(data.get("required_item", ""))
 	locked_dialogue_id = str(data.get("locked_dialogue_id", ""))
-	_ensure_collision()
-	_ensure_label()
+	_update_label()
 	queue_redraw()
 
 
@@ -85,33 +83,10 @@ func _apply_effects(effect_data: Dictionary) -> void:
 		GameState.set_chapter(str(effect_data["chapter"]))
 
 
-func _ensure_collision() -> void:
-	if has_node("CollisionShape2D"):
-		return
-	var collision := CollisionShape2D.new()
-	var shape := CircleShape2D.new()
-	shape.radius = 28
-	collision.shape = shape
-	add_child(collision)
-
-
-func _ensure_label() -> void:
-	var label: Label
-	if has_node("ObjectLabel"):
-		label = get_node("ObjectLabel") as Label
-	else:
-		label = Label.new()
-		label.name = "ObjectLabel"
-		label.position = Vector2(-50, -46)
-		label.size = Vector2(100, 22)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", 11)
-		label.add_theme_color_override("font_color", Color("#FFF3D7"))
-		label.add_theme_color_override("font_shadow_color", Color(0.05, 0.04, 0.04, 0.7))
-		label.add_theme_constant_override("shadow_offset_x", 1)
-		label.add_theme_constant_override("shadow_offset_y", 1)
-		add_child(label)
-	label.text = display_label
+func _update_label() -> void:
+	var label := get_node_or_null("ObjectLabel") as Label
+	if label != null:
+		label.text = display_label
 
 
 func _draw_pan() -> void:

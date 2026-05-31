@@ -6,17 +6,18 @@ signal previous_memory_requested
 const ITEMS_PATH := "res://data/items.json"
 
 var items: Dictionary = {}
-var main_menu_button: Button
-var previous_memory_button: Button
-var chapter_label: Label
-var objective_label: Label
-var tone_label: Label
-var hunger_bar: ProgressBar
-var stamina_bar: ProgressBar
-var memory_label: Label
-var inventory_label: Label
-var status_label: Label
 var status_tween: Tween
+
+@onready var main_menu_button: Button = $HUDPanel/Margin/VBox/Actions/MainMenuButton
+@onready var previous_memory_button: Button = $HUDPanel/Margin/VBox/Actions/PreviousMemoryButton
+@onready var chapter_label: Label = $HUDPanel/Margin/VBox/ChapterLabel
+@onready var objective_label: Label = $HUDPanel/Margin/VBox/ObjectiveLabel
+@onready var tone_label: Label = $HUDPanel/Margin/VBox/ToneLabel
+@onready var hunger_bar: ProgressBar = $HUDPanel/Margin/VBox/HungerBar
+@onready var stamina_bar: ProgressBar = $HUDPanel/Margin/VBox/StaminaBar
+@onready var memory_label: Label = $HUDPanel/Margin/VBox/MemoryLabel
+@onready var inventory_label: Label = $HUDPanel/Margin/VBox/InventoryLabel
+@onready var status_label: Label = $StatusLabel
 
 
 func _ready() -> void:
@@ -25,7 +26,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_to_viewport)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	items = JsonData.load_dict(ITEMS_PATH)
-	_build()
+	main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())
+	previous_memory_button.pressed.connect(func() -> void: previous_memory_requested.emit())
+	status_label.modulate.a = 0.0
 	GameState.state_changed.connect(update_hud)
 	GameState.inventory_changed.connect(update_hud)
 	GameState.memory_unlocked.connect(func(_id: String) -> void: update_hud())
@@ -41,69 +44,6 @@ func _fit_to_viewport() -> void:
 	offset_bottom = 0
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
-
-
-func _build() -> void:
-	var panel := PanelContainer.new()
-	panel.name = "HUDPanel"
-	panel.position = Vector2(20, 18)
-	panel.custom_minimum_size = Vector2(350, 206)
-	panel.mouse_filter = Control.MOUSE_FILTER_PASS
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	add_child(panel)
-
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 14)
-	margin.add_theme_constant_override("margin_right", 14)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 12)
-	panel.add_child(margin)
-
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 6)
-	margin.add_child(vbox)
-
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 8)
-	vbox.add_child(actions)
-
-	main_menu_button = _action_button("Menu")
-	main_menu_button.tooltip_text = "Voltar ao menu principal"
-	main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())
-	actions.add_child(main_menu_button)
-
-	previous_memory_button = _action_button("Memória anterior")
-	previous_memory_button.tooltip_text = "Rever o fragmento de memória anterior"
-	previous_memory_button.pressed.connect(func() -> void: previous_memory_requested.emit())
-	actions.add_child(previous_memory_button)
-
-	chapter_label = _label(15, Color("#D7ECFF"))
-	vbox.add_child(chapter_label)
-
-	objective_label = _label(13, Color("#F4FAFF"))
-	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vbox.add_child(objective_label)
-
-	tone_label = _label(12, Color("#BFD7F2"))
-	vbox.add_child(tone_label)
-
-	hunger_bar = _bar(Color("#C86D55"))
-	vbox.add_child(hunger_bar)
-
-	stamina_bar = _bar(Color("#6CA286"))
-	vbox.add_child(stamina_bar)
-
-	memory_label = _label(12, Color("#D7ECFF"))
-	vbox.add_child(memory_label)
-
-	inventory_label = _label(12, Color("#F4FAFF"))
-	inventory_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vbox.add_child(inventory_label)
-
-	status_label = _label(13, Color("#D7ECFF"))
-	status_label.position = Vector2(20, 238)
-	status_label.modulate.a = 0.0
-	add_child(status_label)
 
 
 func update_hud() -> void:
@@ -202,77 +142,3 @@ func _tone_text(tone: String) -> String:
 			return "sereno"
 		_:
 			return "memória"
-
-
-func _label(size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.04, 0.08, 0.70))
-	label.add_theme_constant_override("shadow_offset_x", 1)
-	label.add_theme_constant_override("shadow_offset_y", 1)
-	return label
-
-
-func _bar(fill: Color) -> ProgressBar:
-	var bar := ProgressBar.new()
-	bar.min_value = 0
-	bar.max_value = 100
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 10)
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0.02, 0.08, 0.14, 0.55)
-	bg.set_corner_radius_all(5)
-	var fg := StyleBoxFlat.new()
-	fg.bg_color = fill
-	fg.set_corner_radius_all(5)
-	bar.add_theme_stylebox_override("background", bg)
-	bar.add_theme_stylebox_override("fill", fg)
-	return bar
-
-
-func _action_button(text: String) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.custom_minimum_size = Vector2(148, 30)
-	button.add_theme_font_size_override("font_size", 12)
-	_apply_button_font_colors(button)
-	button.add_theme_stylebox_override("normal", _button_style(Color("#BFD7F2")))
-	button.add_theme_stylebox_override("hover", _button_style(Color("#D8E9FB")))
-	button.add_theme_stylebox_override("pressed", _button_style(Color("#8EB7DD")))
-	button.add_theme_stylebox_override("disabled", _button_style(Color("#8AA0B8")))
-	return button
-
-
-func _apply_button_font_colors(button: Button) -> void:
-	var text_color := Color("#102235")
-	button.add_theme_color_override("font_color", text_color)
-	button.add_theme_color_override("font_hover_color", text_color)
-	button.add_theme_color_override("font_pressed_color", text_color)
-	button.add_theme_color_override("font_hover_pressed_color", text_color)
-	button.add_theme_color_override("font_focus_color", text_color)
-	button.add_theme_color_override("font_disabled_color", Color("#4B617A"))
-
-
-func _button_style(fill: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = Color("#355F8A")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 5
-	style.content_margin_bottom = 5
-	return style
-
-
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.13, 0.22, 0.76)
-	style.border_color = Color("#6FA8DC")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(8)
-	style.shadow_color = Color(0, 0, 0, 0.22)
-	style.shadow_size = 10
-	return style

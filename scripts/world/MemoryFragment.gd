@@ -8,8 +8,7 @@ var time := 0.0
 
 
 func _ready() -> void:
-	_ensure_collision()
-	_ensure_label()
+	_update_label()
 	queue_redraw()
 
 
@@ -18,8 +17,7 @@ func configure(data: Dictionary) -> void:
 	fragment_title = str(data.get("title", "Memória"))
 	dialogue_id = str(data.get("dialogue_id", ""))
 	effects = data.get("effects", {})
-	_ensure_collision()
-	_ensure_label()
+	_update_label()
 	queue_redraw()
 
 
@@ -68,30 +66,7 @@ func _draw() -> void:
 	draw_line(Vector2(-4, -14), Vector2(5, 10), Color(1, 1, 1, 0.38), 2.0, true)
 
 
-func _ensure_collision() -> void:
-	if has_node("CollisionShape2D"):
-		return
-	var collision := CollisionShape2D.new()
-	var shape := CircleShape2D.new()
-	shape.radius = 32
-	collision.shape = shape
-	add_child(collision)
-
-
-func _ensure_label() -> void:
-	var label: Label
-	if has_node("MemoryLabel"):
-		label = get_node("MemoryLabel") as Label
-	else:
-		label = Label.new()
-		label.name = "MemoryLabel"
-		label.position = Vector2(-58, -64)
-		label.size = Vector2(116, 24)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", 11)
-		label.add_theme_color_override("font_color", Color("#FFF3D7"))
-		label.add_theme_color_override("font_shadow_color", Color(0.05, 0.04, 0.04, 0.75))
-		label.add_theme_constant_override("shadow_offset_x", 1)
-		label.add_theme_constant_override("shadow_offset_y", 1)
-		add_child(label)
-	label.text = fragment_title
+func _update_label() -> void:
+	var label := get_node_or_null("MemoryLabel") as Label
+	if label != null:
+		label.text = fragment_title

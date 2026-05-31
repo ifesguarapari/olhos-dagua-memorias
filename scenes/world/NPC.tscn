@@ -1,6 +1,33 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/NPC.gd" id="1_npc"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/sister_sprite_frames.tres" id="2_sister"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc_interaction"]
+radius = 30.0
 
 [node name="NPC" type="Area2D"]
 script = ExtResource("1_npc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+visible = false
+position = Vector2(0, -29)
+scale = Vector2(0.18, 0.18)
+sprite_frames = ExtResource("2_sister")
+animation = &"idle-front-right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_npc_interaction")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -42.0
+offset_top = -62.0
+offset_right = 42.0
+offset_bottom = -38.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.843137, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.04, 0.04, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
